@@ -2,8 +2,30 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="HYDRO-SENSE AI - Sistema IoT autogenerado para gestión inteligente de agua con Machine Learning. DATATHON SUNASS 2026">
+    <meta name="keywords" content="IoT, Machine Learning, Python, Data Science, Agua, SUNASS, Perú">
+    <meta name="author" content="HYDRO-SENSE AI Team">
+    <meta name="theme-color" content="#D91E36">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="HYDRO-SENSE AI | DATATHON SUNASS 2026">
+    <meta property="og:description" content="Sistema IoT autogenerado con Machine Learning para gestión inteligente de agua">
+    
+    <!-- Mobile Web App -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="HYDRO-SENSE">
+    
     <title>HYDRO-SENSE AI | DATATHON SUNASS 2026</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -210,12 +232,40 @@
             box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
         }
         
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
         nav ul {
             display: flex;
             justify-content: center;
             gap: 2rem;
             list-style: none;
             flex-wrap: wrap;
+            margin: 0;
         }
         
         nav a {
@@ -665,40 +715,541 @@
             transform: translateY(0);
         }
         
-        /* Responsive */
+        /* Responsive Design */
+        
+        /* Tablet (768px - 1024px) */
+        @media (max-width: 1024px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Mobile (max 768px) */
         @media (max-width: 768px) {
-            .hero-stats {
-                gap: 1.5rem;
+            /* Navigation móvil con hamburguesa */
+            nav {
+                padding: 0.75rem 1rem;
             }
             
-            .stat {
-                min-width: 140px;
-                padding: 1.5rem;
+            .nav-toggle {
+                display: block;
             }
             
-            .stat-number {
-                font-size: 2rem;
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+            
+            .nav-menu.active {
+                max-height: 500px;
             }
             
             nav ul {
+                flex-direction: column;
+                gap: 0;
+                padding: 0;
+            }
+            
+            nav li {
+                border-bottom: 1px solid #F1F5F9;
+            }
+            
+            nav li:last-child {
+                border-bottom: none;
+            }
+            
+            nav a {
+                display: block;
+                padding: 1rem;
+                font-size: 0.85rem;
+                text-align: left;
+            }
+            
+            nav a:hover {
+                background: #F8FAFC;
+            }
+            
+            /* Hero móvil */
+            .hero {
+                min-height: auto;
+                padding: 5rem 1rem 3rem;
+            }
+            
+            .peru-flag {
+                margin-bottom: 1.5rem;
+            }
+            
+            .flag-stripe {
+                width: 40px;
+                height: 30px;
+            }
+            
+            .logo {
+                font-size: 3.5rem;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+            
+            .hero-stats {
                 gap: 1rem;
+                margin-top: 2rem;
+            }
+            
+            .stat {
+                min-width: calc(50% - 0.5rem);
+                padding: 1rem;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .stat-label {
+                font-size: 0.7rem;
+            }
+            
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 0.9rem;
+                margin-top: 1.5rem;
+            }
+            
+            /* Sections móvil */
+            section {
+                padding: 3rem 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .section-title i {
+                font-size: 1.5rem;
+            }
+            
+            .section-subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 2rem;
+            }
+            
+            /* Cards móvil - 1 columna */
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin-top: 2rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .card-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .card h3 {
+                font-size: 1.2rem;
+                margin-bottom: 0.75rem;
+            }
+            
+            .card p {
+                font-size: 0.9rem;
+            }
+            
+            .card li {
+                font-size: 0.85rem;
+                padding: 0.4rem 0;
+                padding-left: 1.5rem;
+            }
+            
+            /* Feature box móvil */
+            .feature-box,
+            .architecture {
+                padding: 1.5rem;
+                margin: 2rem 0;
+                border-radius: 20px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                margin-top: 2rem;
+            }
+            
+            .feature-number {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+            
+            .feature-title {
+                font-size: 1.1rem;
+            }
+            
+            .feature-desc {
+                font-size: 0.9rem;
+            }
+            
+            /* Architecture layers móvil */
+            .arch-layer {
+                padding: 1.5rem;
+                margin: 1rem 0;
+                border-left-width: 3px;
+            }
+            
+            .arch-layer h4 {
+                font-size: 1.1rem;
+                gap: 0.5rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .arch-layer h4 i {
+                font-size: 1.3rem;
+            }
+            
+            .arch-layer p,
+            .arch-layer li {
+                font-size: 0.85rem;
+            }
+            
+            .arch-flow {
+                font-size: 1.5rem;
+                margin: 1rem 0;
+            }
+            
+            /* Code section móvil */
+            .code-section {
+                padding: 1rem;
+                margin: 1.5rem 0;
+                border-radius: 15px;
+            }
+            
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .code-header i {
+                font-size: 1.2rem;
+            }
+            
+            .code-title {
+                font-size: 0.95rem;
+            }
+            
+            code {
+                font-size: 0.75rem;
+                line-height: 1.5;
+            }
+            
+            pre {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            /* Table móvil - scroll horizontal */
+            .data-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                font-size: 0.75rem;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 0.75rem;
+                white-space: nowrap;
+            }
+            
+            /* ROI móvil */
+            .roi-mega {
+                padding: 2rem 1rem;
+                margin: 2rem 0;
+                border-radius: 20px;
+            }
+            
+            .roi-number {
+                font-size: 4rem;
+            }
+            
+            .roi-text {
+                font-size: 1.2rem;
+            }
+            
+            .roi-subtitle {
+                font-size: 0.85rem;
+                line-height: 1.6;
+            }
+            
+            /* Timeline móvil */
+            .timeline {
+                padding-left: 1.5rem;
+                margin: 2rem 0;
+            }
+            
+            .timeline::before {
+                width: 3px;
+            }
+            
+            .timeline-item {
+                padding: 1.5rem;
+                padding-left: 1.5rem;
+                margin-bottom: 2rem;
+            }
+            
+            .timeline-item::before {
+                width: 20px;
+                height: 20px;
+                left: -2.75rem;
+                top: 1.5rem;
+            }
+            
+            .timeline-title {
+                font-size: 1.2rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+            }
+            
+            .timeline-title i {
+                font-size: 1rem;
+            }
+            
+            .timeline-date {
+                font-size: 0.8rem;
+            }
+            
+            .timeline-content {
+                font-size: 0.85rem;
+            }
+            
+            .timeline-content ul li {
+                font-size: 0.85rem;
+                padding: 0.3rem 0;
+            }
+            
+            /* Tech stack móvil */
+            .tech-stack {
+                gap: 0.75rem;
+                margin: 2rem 0;
+            }
+            
+            .tech-badge {
+                padding: 0.6rem 1rem;
+                font-size: 0.8rem;
+            }
+            
+            .tech-badge i {
+                font-size: 1rem;
+            }
+            
+            /* Footer móvil */
+            footer {
+                padding: 2rem 1rem;
+                margin-top: 3rem;
+            }
+            
+            .footer-logo {
+                font-size: 2rem;
+            }
+            
+            footer h3 {
+                font-size: 1.5rem;
+            }
+            
+            footer p {
+                font-size: 0.85rem;
+            }
+        }
+        
+        /* Small Mobile (max 480px) */
+        @media (max-width: 480px) {
+            /* Extra pequeño - teléfonos antiguos */
+            nav ul {
+                gap: 0.3rem;
+            }
+            
+            nav a {
+                font-size: 0.65rem;
+                padding: 0.4rem 0.3rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 3rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat {
+                min-width: 100%;
+                max-width: 300px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .roi-number {
+                font-size: 3rem;
+            }
+            
+            .roi-text {
+                font-size: 1rem;
+            }
+            
+            .code-section {
+                padding: 0.75rem;
+            }
+            
+            code {
+                font-size: 0.7rem;
+            }
+        }
+        
+        /* Landscape mobile optimization */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .hero {
+                min-height: auto;
+                padding: 3rem 1rem 2rem;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-stats {
+                margin-top: 1.5rem;
+            }
+        }
+        
+        /* Touch-friendly improvements */
+        @media (hover: none) and (pointer: coarse) {
+            /* Aumentar áreas táctiles */
+            .cta-button {
+                padding: 1.2rem 2.5rem;
+                min-height: 48px;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            nav a {
+                padding: 0.75rem 0.5rem;
+                min-height: 44px;
+                -webkit-tap-highlight-color: rgba(217, 30, 54, 0.1);
+            }
+            
+            .card {
+                /* Evitar hover en móvil */
+                transition: none;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            .card:active {
+                transform: scale(0.98);
+            }
+            
+            .tech-badge {
+                padding: 0.75rem 1.25rem;
+                min-height: 44px;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            /* Smooth scrolling en iOS */
+            * {
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+        
+        /* iOS Safari específico */
+        @supports (-webkit-touch-callout: none) {
+            /* Ajustes para Safari iOS */
+            .hero {
+                min-height: -webkit-fill-available;
+            }
+            
+            body {
+                min-height: -webkit-fill-available;
+            }
+        }
+        
+        /* Mejoras de rendimiento móvil */
+        @media (max-width: 768px) {
+            /* Reducir animaciones en móvil para mejor performance */
+            * {
+                animation-duration: 0.3s !important;
+                transition-duration: 0.2s !important;
+            }
+            
+            /* Optimizar imágenes y backgrounds */
+            .hero::before,
+            .architecture {
+                background-attachment: scroll; /* Mejor performance que fixed */
+            }
+            
+            /* Ocultar elementos decorativos pesados */
+            .particles {
+                display: none;
+            }
+        }
+        
+        /* Print styles */
+        @media print {
+            nav {
+                display: none;
+            }
+            
+            .hero {
+                page-break-after: always;
             }
             
             section {
-                padding: 3rem 1.5rem;
+                page-break-inside: avoid;
             }
             
-            .feature-box,
-            .architecture {
-                padding: 2rem 1.5rem;
-            }
-            
-            .timeline {
-                padding-left: 2rem;
-            }
-            
-            .roi-mega {
-                padding: 2rem;
+            .code-section {
+                page-break-inside: avoid;
             }
         }
     </style>
@@ -706,15 +1257,26 @@
 <body>
     <!-- Navigation -->
     <nav>
-        <ul>
-            <li><a href="#hero">🏠 Inicio</a></li>
-            <li><a href="#problema">📊 Problema</a></li>
-            <li><a href="#solucion">💡 Solución</a></li>
-            <li><a href="#datascience">🐍 Data Science</a></li>
-            <li><a href="#arquitectura">🏗️ Arquitectura</a></li>
-            <li><a href="#roi">💰 ROI</a></li>
-            <li><a href="#implementacion">📅 Implementación</a></li>
-        </ul>
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-tint"></i>
+                HYDRO-SENSE
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#hero"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#problema"><i class="fas fa-exclamation-triangle"></i> Problema</a></li>
+                    <li><a href="#solucion"><i class="fas fa-lightbulb"></i> Solución</a></li>
+                    <li><a href="#datascience"><i class="fab fa-python"></i> Data Science</a></li>
+                    <li><a href="#arquitectura"><i class="fas fa-network-wired"></i> Arquitectura</a></li>
+                    <li><a href="#roi"><i class="fas fa-hand-holding-usd"></i> ROI</a></li>
+                    <li><a href="#implementacion"><i class="fas fa-tasks"></i> Implementación</a></li>
+                </ul>
+            </div>
+        </div>
     </nav>
     
     <!-- Hero Section -->
@@ -1416,6 +1978,34 @@
     </footer>
     
     <script>
+        // Mobile menu toggle
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = navToggle.querySelector('i');
+                if (navMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close menu when clicking a link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    const icon = navToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+        }
+        
         // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -1468,6 +2058,23 @@
                 }
             });
         });
+        
+        // Prevent body scroll when mobile menu is open
+        if (window.innerWidth <= 768) {
+            const observer = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    if (mutation.attributeName === 'class') {
+                        if (navMenu.classList.contains('active')) {
+                            document.body.style.overflow = 'hidden';
+                        } else {
+                            document.body.style.overflow = 'auto';
+                        }
+                    }
+                });n
+            });
+            
+            observer.observe(navMenu, { attributes: true });
+        }
     </script>
 </body>
 </html>
